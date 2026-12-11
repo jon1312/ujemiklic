@@ -42,7 +42,7 @@ export async function POST(req: Request) {
   if (b.notifyPhone)
     await sendSms(b.notifyPhone, `Nova zahteva za termin: ${name}, ${phone}\n${service.name}\n${when}${note ? `\nOpomba: ${note}` : ""}`);
   if (isSlovenianMobile(phone))
-    await sendSms(phone, `${b.name}: prejeli smo vašo zahtevo za termin (${service.name}, ${when}). Termin vam potrdimo s SMS. Hvala!`);
+    await sendSms(phone, `${b.name}: prejeli smo vašo zahtevo za termin (${service.name}, ${when}). Termin vam potrdimo s SMS. Hvala!`, b.smsFrom);
 
   return Response.json({ ok: true });
 }

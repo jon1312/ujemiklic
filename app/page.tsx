@@ -25,7 +25,7 @@ const faq = [
   { q: "Ali moram zamenjati telefonsko številko?", a: "Ne. Obdržite svojo številko. Na telefonu samo vklopite preusmeritev neodgovorjenih klicev (to vam pokažemo, traja 2 minuti). Če se oglasite, vse deluje kot prej." },
   { q: "Kaj dobi stranka, ki me ne dobi?", a: "V nekaj sekundah prejme SMS v vašem imenu s povezavo, kjer izbere storitev in termin. Vi dobite obvestilo in termin potrdite." },
   { q: "Kaj, če me isti človek kliče večkrat?", a: "Isti klicatelj dobi največ en SMS v 6 urah, zato nikogar ne zasipamo s sporočili." },
-  { q: "Ali je to v skladu z zakonodajo (GDPR, AI Act)?", a: "Da. AI asistent se vedno predstavi kot umetna inteligenca, kot to od avgusta 2026 zahteva evropski AI Act. Rezervacije hranimo na strežnikih v EU (Frankfurt), z vami pa podpišemo pogodbo o obdelavi osebnih podatkov." },
+  { q: "Ali je to v skladu z zakonodajo (GDPR, AI Act)?", a: "Da. AI asistent se vedno predstavi kot umetna inteligenca, kot to od avgusta 2026 zahteva evropski AI Act. Aplikacija teče na strežnikih v EU (Frankfurt), SMS pošiljamo prek ponudnika Vonage, z vami pa podpišemo pogodbo o obdelavi osebnih podatkov." },
   { q: "Kakšna je vezava?", a: "Brez vezave. Prvi mesec je brezplačen, nato plačujete mesečno in lahko kadarkoli prekinete." },
   { q: "Za koga je to primerno?", a: "Za vse, ki delajo z rokami in ne morejo stalno dvigovati telefona: frizerski in kozmetični saloni, avtoservisi, vulkanizerji, fizioterapevti, zobne ambulante, obrtniki." },
 ];

@@ -15,6 +15,7 @@ export type Business = {
   twilioNumbers?: string[]; // številke (Vonage ali Twilio), na katere je preusmerjen neodgovorjen klic (E.164)
   greetingAudioUrl?: string; // neobvezen posnetek (mp3), ki se predvaja klicatelju
   notifyOwnerOnMissedCall?: boolean;
+  smsFrom?: string; // pošiljatelj SMS strankam, npr. "SalonAna" (do 11 znakov, brez presledkov); sicer SMS_FROM
   plan: "start" | "pro" | "premium";
   accent?: string;
   // 0 = nedelja ... 6 = sobota

@@ -45,7 +45,7 @@ export default function LeadForm() {
       <label htmlFor="l-plan">Zanima me paket</label>
       <select id="l-plan" name="plan" defaultValue="start">
         <option value="start">Start – SMS ob zgrešenem klicu</option>
-        <option value="pro">Pro – + AI chatbot in rezervacije</option>
+        <option value="pro">Pro – + AI asistent na spletni strani</option>
         <option value="premium">Premium – + AI telefonska recepcija</option>
         <option value="ne-vem">Še ne vem</option>
       </select>

@@ -2,7 +2,9 @@
 // Podjetje nastavi preusmeritev neodgovorjenih klicev (**61*<Twilio številka>#) na Twilio številko.
 // Ko klic pride sem, klicatelju pošljemo SMS s povezavo za rezervacijo in klic zabeležimo.
 import { validTwilioSignature } from "@/lib/sms";
+import { after } from "next/server";
 import { handleMissedCall } from "@/lib/missedCall";
+import { findBusinessByNumber } from "@/lib/businesses";
 import { baseUrl } from "@/lib/site";
 
 const xml = (body: string) =>
@@ -27,8 +29,9 @@ export async function POST(req: Request) {
     return new Response("Forbidden", { status: 403 });
   }
 
-  const b = await handleMissedCall(req, params.To || "", params.From || "", params.CallSid || "");
+  const b = findBusinessByNumber(params.To || "");
   if (!b) return xml(`<Reject reason="busy"/>`);
+  after(() => handleMissedCall(req, params.To || "", params.From || "", params.CallSid || ""));
 
   if (b.greetingAudioUrl) return xml(`<Play>${esc(b.greetingAudioUrl)}</Play><Hangup/>`);
   return xml(`<Reject reason="busy"/>`);

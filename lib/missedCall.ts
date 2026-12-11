@@ -26,7 +26,9 @@ export async function handleMissedCall(
     const link = `${baseUrl(req)}/s/${b.slug}`;
     const r = await sendSms(
       from,
-      `Pozdravljeni, tukaj ${b.name}. Žal se trenutno ne moremo oglasiti. Termin lahko rezervirate tukaj: ${link} ali pa vas pokličemo nazaj takoj, ko bo mogoče.`,
+      // Kratko, da gre v 1 SMS (160 znakov): kratek slug pomeni cenejši SMS.
+      `${b.name}: zdaj se ne moremo oglasiti. Termin rezervirajte tu: ${link} Poklicemo vas nazaj.`,
+      b.smsFrom,
     );
     smsSent = r.ok;
   }

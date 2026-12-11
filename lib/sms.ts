@@ -22,13 +22,31 @@ export function isSlovenianMobile(e164: string): boolean {
   return SI_MOBILE.test(e164);
 }
 
-export async function sendSms(to: string, body: string): Promise<{ ok: boolean; error?: string }> {
+/**
+ * SMS z znaki č/š/ž se pošlje kot Unicode (70 znakov na del), brez njih pa kot GSM (160 znakov na del).
+ * Zato šumnike in posebne znake zamenjamo, kar SMS pogosto poceni za 2–3-krat. Izklop: SMS_KEEP_DIACRITICS=1.
+ */
+export function toGsm(text: string): string {
+  if (process.env.SMS_KEEP_DIACRITICS === "1") return text;
+  return text
+    .replace(/€/g, "EUR")
+    .replace(/[–—]/g, "-")
+    .replace(/[„“”»«]/g, '"')
+    .replace(/[‘’]/g, "'")
+    .replace(/…/g, "...")
+    .replace(/đ/g, "d").replace(/Đ/g, "D")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\x20-\x7E\n]/g, "");
+}
+
+export async function sendSms(to: string, rawBody: string, from?: string): Promise<{ ok: boolean; error?: string }> {
+  const body = toGsm(rawBody);
   const provider = smsProvider();
   if (!provider) {
     console.log("[sms] ponudnik SMS ni nastavljen, SMS ni poslan:", { to: maskPhone(to), body });
     return { ok: false, error: "not_configured" };
   }
-  if (provider === "vonage") return sendVonage(to, body);
+  if (provider === "vonage") return sendVonage(to, body, from);
   const sid = process.env.TWILIO_ACCOUNT_SID!;
   const token = process.env.TWILIO_AUTH_TOKEN!;
   try {
@@ -54,7 +72,7 @@ export async function sendSms(to: string, body: string): Promise<{ ok: boolean; 
 }
 
 /** Vonage SMS API (https://rest.nexmo.com/sms/json). Številka brez "+", type=unicode zaradi č/š/ž. */
-async function sendVonage(to: string, body: string): Promise<{ ok: boolean; error?: string }> {
+async function sendVonage(to: string, body: string, from?: string): Promise<{ ok: boolean; error?: string }> {
   const key = process.env.VONAGE_API_KEY!;
   const secret = process.env.VONAGE_API_SECRET!;
   try {
@@ -65,7 +83,7 @@ async function sendVonage(to: string, body: string): Promise<{ ok: boolean; erro
         "Content-Type": "application/x-www-form-urlencoded",
       },
       body: new URLSearchParams({
-        from: process.env.SMS_FROM!.replace(/^\+/, ""),
+        from: (from || process.env.SMS_FROM!).replace(/^\+/, ""),
         to: to.replace(/^\+/, ""),
         text: body,
         type: /[^\x00-\x7F]/.test(body) ? "unicode" : "text",

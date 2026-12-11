@@ -7,7 +7,7 @@ const SUGGESTIONS = ["Kakšne so cene?", "Kdaj imate odprto?", "Kje se nahajate?
 export default function ChatWidget({ slug, name }: { slug: string; name: string }) {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([
-    { role: "assistant", content: `Pozdravljeni! Sem AI asistent (umetna inteligenca) za ${name}. Kako vam lahko pomagam?` },
+    { role: "assistant", content: `Pozdravljeni! Sem AI asistent (umetna inteligenca) za ${name}. Kako vam lahko pomagam? (You can also write in English.)` },
   ]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);

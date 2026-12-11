@@ -2,7 +2,9 @@
 // V Vonage nastavitvah aplikacije: Answer URL = https://<domena>/api/vonage/answer?k=<VONAGE_WEBHOOK_TOKEN>
 // Vonage pošlje parametre "to", "from", "uuid" (GET v poizvedbi ali POST v JSON). Odgovor je NCCO (JSON seznam akcij).
 import crypto from "node:crypto";
+import { after } from "next/server";
 import { handleMissedCall } from "@/lib/missedCall";
+import { findBusinessByNumber } from "@/lib/businesses";
 
 export const maxDuration = 20;
 
@@ -19,7 +21,9 @@ async function handle(req: Request, params: Record<string, string>) {
     console.warn("[vonage] neveljaven žeton");
     return new Response("Forbidden", { status: 403 });
   }
-  const b = await handleMissedCall(req, params.to || "", params.from || "", params.uuid || params.conversation_uuid || "");
+  const b = findBusinessByNumber(params.to || "");
+  // Odgovor Vonage vrnemo takoj; SMS in zapis naredimo po odgovoru, da klic ne čaka na SMS.
+  after(() => handleMissedCall(req, params.to || "", params.from || "", params.uuid || params.conversation_uuid || ""));
   // Če ima salon posnet pozdrav, ga predvajamo; sicer klic takoj končamo (prazen NCCO).
   const ncco = b?.greetingAudioUrl ? [{ action: "stream", streamUrl: [b.greetingAudioUrl] }] : [];
   return Response.json(ncco);
