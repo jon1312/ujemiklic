@@ -14,17 +14,17 @@ const body = Geist({ subsets: ["latin", "latin-ext"], variable: "--f-body", disp
 
 const plans = [
   {
-    id: "start", name: "Start", price: "59", note: null as string | null,
+    id: "start", name: "Start", price: "99", note: null as string | null, perDay: null as string | null,
     desc: "Nobena stranka več ne ostane brez odgovora.",
     items: ["SMS ob vsakem neodgovorjenem klicu", "Vaša stran za rezervacijo termina", "Obvestilo o vsaki novi rezervaciji", "Mesečno poročilo o ujetih klicih"],
   },
   {
-    id: "pro", name: "Pro", price: "149", note: "Najbolj priljubljen", hot: true,
+    id: "pro", name: "Pro", price: "149", note: "Najbolj priljubljen", hot: true, perDay: "Manj kot 5 € na dan",
     desc: "Stranke dobijo odgovor tudi ob 22h.",
     items: ["Vse iz paketa Start", "AI asistent na vaši strani: cene, delovni čas, vprašanja", "Odgovarja v slovenščini in angleščini", "Prilagojen vašim storitvam in cenam"],
   },
   {
-    id: "premium", name: "Premium", price: "299", note: "V pripravi", soon: true,
+    id: "premium", name: "Premium", price: "349", note: "V pripravi", soon: true, perDay: null,
     desc: "AI se oglasi na telefon namesto vas.",
     items: ["Vse iz paketa Pro", "Telefonska recepcija v slovenščini", "Sprejme rezervacijo med klicem", "Povzetek vsakega klica"],
   },
@@ -158,7 +158,8 @@ export default function Home() {
                   {p.note && <span className={`lp-tag${p.soon ? " muted" : ""}`}>{p.note}</span>}
                 </div>
                 <div className="lp-price">{p.soon && <small style={{ marginLeft: 0, marginRight: 4 }}>od</small>}{p.price} €<small>/ mesec</small></div>
-                {!p.soon && <span className="lp-free"><Check size={14} /> Prvi mesec 0 €</span>}
+                {p.perDay && <span className="lp-perday">{p.perDay}</span>}
+                {!p.soon && <div className="lp-offer"><span className="lp-free"><Check size={14} /> Prvi mesec 0 €</span><span className="lp-setup">Izdelava strani in nastavitev <s>299 €</s> <b>0 €</b></span></div>}
                 <p className="lp-plan-desc">{p.desc}</p>
                 <ul>{p.items.map((it) => <li key={it}><Check />{it}</li>)}</ul>
                 <a href="#zacni" data-plan={p.id} className={`lp-btn${p.hot ? "" : " line"}`}>{p.soon ? "Na čakalno listo" : `Začnite s paketom ${p.name}`}</a>

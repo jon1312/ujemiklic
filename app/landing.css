@@ -434,3 +434,12 @@
 .lp-skip:focus { top: 12px; }
 .lp [id] { scroll-margin-top: 84px; }
 .lp-final-copy { scroll-margin-top: 84px; }
+.lp-perday { margin-top: -10px; font-size: .88rem; color: #bdb8b1; }
+.lp-offer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: -4px; }
+.lp-offer .lp-free { margin-top: 0; }
+.lp-setup { font-size: .84rem; color: var(--soft); }
+.lp-setup s { color: var(--faint); text-decoration-thickness: 1.5px; }
+.lp-setup b { color: var(--ink); font-weight: 650; }
+.lp-plan.hot .lp-setup { color: #bdb8b1; }
+.lp-plan.hot .lp-setup s { color: #8f8a83; }
+.lp-plan.hot .lp-setup b { color: #fff; }
