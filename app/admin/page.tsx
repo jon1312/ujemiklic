@@ -18,8 +18,8 @@ type Rec = Record<string, unknown>;
 const fmt = (iso: unknown) =>
   typeof iso === "string" ? new Date(iso).toLocaleString("sl-SI", { timeZone: "Europe/Ljubljana" }) : "";
 
-export default async function Admin({ searchParams }: { searchParams: Promise<{ napaka?: string }> }) {
-  const { napaka } = await searchParams;
+export default async function Admin({ searchParams }: { searchParams: Promise<{ napaka?: string; sms?: string }> }) {
+  const { napaka, sms } = await searchParams;
   if (!(await authorized())) {
     return (
       <main className="wrap" style={{ maxWidth: 420, padding: "80px 20px" }}>
@@ -45,6 +45,16 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
       <p className="small muted">
         Shramba: {storeConfigured() ? "✅" : "❌ ni nastavljena"} · SMS ({smsProvider() || "ni ponudnika"}): {smsConfigured() ? "✅" : "❌ ni nastavljen"} · AI: prek Vercel AI Gateway
       </p>
+
+      <form method="post" action="/admin/test-sms" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginTop: 12 }}>
+        <input name="to" type="tel" placeholder={process.env.OWNER_PHONE || "+386 …"} style={{ maxWidth: 220 }} />
+        <button className="btn">Pošlji testni SMS</button>
+        {sms && (
+          <span className={`notice ${sms === "ok" ? "" : "err"}`}>
+            {sms === "ok" ? "SMS poslan ✅" : `SMS ni poslan: ${sms}`}
+          </span>
+        )}
+      </form>
 
       <h2 style={{ fontSize: "1.3rem", marginTop: 28 }}>Poročilo za stranke (zadnjih 30 dni)</h2>
       <div className="card" style={{ overflowX: "auto" }}>
