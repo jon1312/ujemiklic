@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fraunces, Geist } from "next/font/google";
+import { Geist } from "next/font/google";
 import { businesses, getBusiness } from "@/lib/businesses";
 import { telHref } from "@/lib/site";
 import BookingForm from "./BookingForm";
@@ -9,7 +9,6 @@ import ChatWidget from "./ChatWidget";
 import { HoursList, OpenStatus } from "./OpenStatus";
 import "./salon.css";
 
-const display = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--f-display", axes: ["opsz"], display: "swap" });
 const body = Geist({ subsets: ["latin", "latin-ext"], variable: "--f-body", display: "swap" });
 
 type Props = { params: Promise<{ slug: string }> };
@@ -35,7 +34,7 @@ export default async function BusinessPage({ params }: Props) {
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.address)}`;
 
   return (
-    <div className={`sp ${display.variable} ${body.variable}`} style={{ ["--accent" as string]: accent }}>
+    <div className={`sp ${body.variable}`} style={{ ["--accent" as string]: accent }}>
       {b.demo && (
         <div className="sp-demo">
           <div className="sp-wrap">

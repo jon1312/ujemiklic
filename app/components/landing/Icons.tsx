@@ -18,7 +18,7 @@ export const Calendar = ({ size = 18 }: P) => (<svg {...base(size)} strokeWidth=
 
 export const Logo = ({ size = 28 }: P) => (
   <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
-    <rect width="64" height="64" rx="16" fill="#c94b22" />
+    <rect width="64" height="64" rx="16" fill="#f04e1f" />
     <path d="M22 14c2 0 3 1 4 3l3 7c1 2 0 4-1 5l-3 3c2 5 6 9 11 11l3-3c1-1 3-2 5-1l7 3c2 1 3 2 3 4v6c0 3-2 5-5 5C29 57 7 35 7 19c0-3 2-5 5-5z" fill="#fff" />
   </svg>
 );

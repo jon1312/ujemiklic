@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Fraunces, Geist } from "next/font/google";
+import { Geist } from "next/font/google";
 import RoiCalculator from "./components/RoiCalculator";
 import LeadForm from "./components/LeadForm";
 import PhoneDemo from "./components/landing/PhoneDemo";
@@ -10,7 +10,6 @@ import { Arrow, Bot, Check, Doc, Logo, Msg, NoApp, Phone, Shield, Sim } from "./
 import { site, telHref } from "@/lib/site";
 import "./landing.css";
 
-const display = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--f-display", axes: ["opsz"], display: "swap" });
 const body = Geist({ subsets: ["latin", "latin-ext"], variable: "--f-body", display: "swap" });
 
 const plans = [
@@ -44,7 +43,7 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2)
 
 export default function Home() {
   return (
-    <div className={`lp ${display.variable} ${body.variable}`}>
+    <div className={`lp ${body.variable}`}>
       <Motion />
 
       <nav className="lp-nav" aria-label="Glavna navigacija">
@@ -63,7 +62,7 @@ export default function Home() {
         <div className="lp-wrap">
           <div className="lp-hero-copy">
             <span className="lp-eyebrow">Za salone, servise in ambulante</span>
-            <h1>Ne morete se oglasiti? <em>Stranka vseeno <span className="lp-h1-line">rezervira.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 50 2, 120 2, 198 7" /></svg></span></em></h1>
+            <h1 className="lp-h1"><span className="ln"><span>Ne morete se oglasiti?</span></span> <span className="ln"><span><em>Stranka vseeno rezervira.</em></span></span></h1>
             <p className="lead">
               Ko ne dvignete telefona, klicatelj v nekaj sekundah dobi SMS s povezavo za rezervacijo termina.
               Vi delate naprej, termin samo potrdite.
@@ -108,9 +107,9 @@ export default function Home() {
             <h2>Trije koraki. <em>Vi ne naredite nič.</em></h2>
           </div>
           <div className="lp-steps vis">
-            <div className="lp-step" data-reveal><div className="lp-stepcard"><CallVisual /><div className="txt"><span className="n">KORAK 01</span><h3>Stranka pokliče</h3><p>Vi ste ravno pri stranki, pod avtom ali pri pacientu in se ne morete oglasiti.</p></div></div></div>
-            <div className="lp-step" data-reveal style={{ ["--d" as string]: ".1s" }}><div className="lp-stepcard"><SmsVisual /><div className="txt"><span className="n">KORAK 02</span><h3>Takoj dobi SMS</h3><p>V imenu vašega podjetja, s povezavo na vašo stran za rezervacijo termina.</p></div></div></div>
-            <div className="lp-step" data-reveal style={{ ["--d" as string]: ".2s" }}><div className="lp-stepcard"><BookVisual /><div className="txt"><span className="n">KORAK 03</span><h3>Rezervira sama</h3><p>Izbere storitev in prost termin. Vi dobite obvestilo in termin potrdite.</p></div></div></div>
+            <div className="lp-step" data-reveal><div className="lp-stepcard"><CallVisual /><div className="txt"><h3>Stranka pokliče</h3><p>Vi ste ravno pri stranki, pod avtom ali pri pacientu in se ne morete oglasiti.</p></div></div></div>
+            <div className="lp-step" data-reveal style={{ ["--d" as string]: ".1s" }}><div className="lp-stepcard"><SmsVisual /><div className="txt"><h3>Takoj dobi SMS</h3><p>V imenu vašega podjetja, s povezavo na vašo stran za rezervacijo termina.</p></div></div></div>
+            <div className="lp-step" data-reveal style={{ ["--d" as string]: ".2s" }}><div className="lp-stepcard"><BookVisual /><div className="txt"><h3>Rezervira sama</h3><p>Izbere storitev in prost termin. Vi dobite obvestilo in termin potrdite.</p></div></div></div>
           </div>
         </div>
       </section>
@@ -119,7 +118,7 @@ export default function Home() {
         <div className="lp-wrap">
           <div className="lp-head" data-reveal>
             <span className="lp-eyebrow">Preizkusite</span>
-            <h2>Takšen SMS bo dobila <em>vaša stranka.</em></h2>
+            <h2>Takšen SMS dobi vaša stranka.</h2>
             <p>Vpišite ime svojega podjetja in poglejte sporočilo.</p>
           </div>
           <div data-reveal><SmsPreview /></div>
@@ -182,7 +181,7 @@ export default function Home() {
         <div className="lp-wrap">
           <div className="lp-head" data-reveal>
             <span className="lp-eyebrow">Zaupanje</span>
-            <h2>Kdo stoji <em>za UjemiKlic?</em></h2>
+            <h2>Kdo stoji za UjemiKlic?</h2>
           </div>
           <div className="lp-trust">
             <div className="lp-who" data-reveal>
@@ -230,7 +229,7 @@ export default function Home() {
               <li>V 15 minutah skupaj nastavimo vašo stran in SMS.</li>
               <li>Vklopite preusmeritev klicev in to je to.</li>
             </ol>
-            <p style={{ fontSize: ".98rem" }}>Najprej bi radi videli? <Link href="/s/salon-demo" style={{ color: "#fff" }}>Odprite primer strani salona</Link>.</p>
+            <p style={{ fontSize: ".98rem" }}>Najprej bi radi videli? <Link href="/s/salon-demo">Odprite primer strani salona</Link>.</p>
           </div>
           <div className="lp-form" data-reveal><LeadForm /></div>
         </div>

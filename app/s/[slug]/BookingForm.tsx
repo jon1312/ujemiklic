@@ -17,7 +17,7 @@ export default function BookingForm(props: Props) {
   // Termini so odvisni od trenutnega časa, zato obrazec izrišemo šele v brskalniku (stran je statična).
   const [now, setNow] = useState<Now | null>(null);
   useEffect(() => setNow(nowInLjubljana()), []);
-  if (!now) return <div className="sp-empty">Nalagam proste termine …</div>;
+  if (!now) return <div className="sp-empty sp-loading">Nalagam proste termine …</div>;
   return <Form {...props} now={now} />;
 }
 

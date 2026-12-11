@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Ko se ne morete oglasiti na telefon, vaša stranka v nekaj sekundah dobi SMS s povezavo za rezervacijo. Za salone, servise in ambulante.",
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#e2572c" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
