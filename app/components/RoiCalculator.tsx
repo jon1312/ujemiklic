@@ -1,6 +1,21 @@
 "use client";
 import { useState } from "react";
 
+const fmt = (n: number) => new Intl.NumberFormat("sl-SI").format(n);
+const pct = (v: number, min: number, max: number) => `${((v - min) / (max - min)) * 100}%`;
+
+function Range(props: { id: string; label: string; shown: string; value: number; min: number; max: number; step?: number; onChange: (v: number) => void }) {
+  const { id, label, shown, value, min, max, step = 1, onChange } = props;
+  return (
+    <div className="lp-range">
+      <label htmlFor={id}>{label}<b>{shown}</b></label>
+      <input id={id} type="range" min={min} max={max} step={step} value={value}
+        style={{ ["--p" as string]: pct(value, min, max) }}
+        onChange={(e) => onChange(+e.target.value)} />
+    </div>
+  );
+}
+
 export default function RoiCalculator() {
   const [missed, setMissed] = useState(4); // zgrešeni klici na dan
   const [value, setValue] = useState(35); // povprečna vrednost obiska
@@ -8,26 +23,21 @@ export default function RoiCalculator() {
   const days = 22;
   const recovered = Math.round(missed * days * (rate / 100));
   const money = recovered * value;
-  const fmt = (n: number) => new Intl.NumberFormat("sl-SI").format(n);
 
   return (
-    <div className="card">
-      <div className="grid g2" style={{ alignItems: "center" }}>
-        <div>
-          <label htmlFor="r1">Zgrešeni klici na dan: <b>{missed}</b></label>
-          <input id="r1" type="range" min={1} max={20} value={missed} onChange={(e) => setMissed(+e.target.value)} />
-          <label htmlFor="r2">Povprečna vrednost stranke: <b>{value} €</b></label>
-          <input id="r2" type="range" min={10} max={200} step={5} value={value} onChange={(e) => setValue(+e.target.value)} />
-          <label htmlFor="r3">Delež, ki ga SMS pripelje nazaj: <b>{rate} %</b></label>
-          <input id="r3" type="range" min={5} max={60} step={5} value={rate} onChange={(e) => setRate(+e.target.value)} />
-          <p className="small muted" style={{ marginTop: 10 }}>Izračun za 22 delovnih dni. Številke prilagodite svojemu podjetju.</p>
-        </div>
-        <div style={{ textAlign: "center" }}>
-          <div className="muted">Na mesec bi lahko dodatno zaslužili</div>
-          <div className="bigstat">≈ {fmt(money)} €</div>
-          <div className="muted">({fmt(recovered)} strank, ki bi jih sicer izgubili)</div>
-          <p className="small muted" style={{ marginTop: 12 }}>Paket Start stane 59 € / mesec.</p>
-        </div>
+    <div className="lp-calc">
+      <div className="lp-calc-in">
+        <Range id="r1" label="Neodgovorjeni klici na dan" shown={String(missed)} value={missed} min={1} max={20} onChange={setMissed} />
+        <Range id="r2" label="Povprečen račun stranke" shown={`${value} €`} value={value} min={10} max={200} step={5} onChange={setValue} />
+        <Range id="r3" label="Koliko jih SMS pripelje nazaj" shown={`${rate} %`} value={rate} min={5} max={60} step={5} onChange={setRate} />
+        <p className="lp-note">Ocena za 22 delovnih dni. Vnesite svoje številke.</p>
+      </div>
+      <div className="lp-calc-out" aria-live="polite">
+        <span className="muted">Dodaten prihodek na mesec</span>
+        <span className="big">{fmt(money)} €</span>
+        <span className="muted">{fmt(recovered)} strank, ki bi sicer poklicale drugam</span>
+        <hr />
+        <span className="muted">Paket Start stane 59 € na mesec.</span>
       </div>
     </div>
   );

@@ -1,135 +1,235 @@
 import Link from "next/link";
+import { Fraunces, Geist } from "next/font/google";
 import RoiCalculator from "./components/RoiCalculator";
 import LeadForm from "./components/LeadForm";
-import Footer from "./components/Footer";
+import PhoneDemo from "./components/landing/PhoneDemo";
+import Motion from "./components/landing/Motion";
+import { Arrow, Bot, Check, Doc, Logo, Msg, NoApp, Phone, Shield, Sim } from "./components/landing/Icons";
+import { site } from "@/lib/site";
+import "./landing.css";
+
+const display = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--f-display", axes: ["opsz"], display: "swap" });
+const body = Geist({ subsets: ["latin", "latin-ext"], variable: "--f-body", display: "swap" });
 
 const plans = [
   {
-    id: "start", name: "Start", price: 59,
-    desc: "Za vse, ki med delom ne morejo dvigniti telefona.",
-    items: ["Samodejni SMS ob vsakem zgrešenem klicu", "Vaša stran za rezervacijo termina", "Obvestilo o vsaki novi rezervaciji", "Mesečno poročilo: koliko klicev smo ujeli", "Nastavitev v 15 minutah"],
+    id: "start", name: "Start", price: "59", note: null as string | null,
+    desc: "Nobena stranka več ne ostane brez odgovora.",
+    items: ["SMS ob vsakem neodgovorjenem klicu", "Vaša stran za rezervacijo termina", "Obvestilo o vsaki novi rezervaciji", "Mesečno poročilo o ujetih klicih"],
   },
   {
-    id: "pro", name: "Pro", price: 149, featured: true,
-    desc: "Stranke dobijo odgovore tudi ob 22h.",
-    items: ["Vse iz paketa Start", "AI asistent na vaši spletni strani (cene, delovni čas, pogosta vprašanja)", "Odgovarja v slovenščini, angleščini, nemščini …", "Prilagoditev vašim storitvam in cenam", "Prednostna podpora"],
+    id: "pro", name: "Pro", price: "149", note: "Najbolj priljubljen", hot: true,
+    desc: "Stranke dobijo odgovor tudi ob 22h.",
+    items: ["Vse iz paketa Start", "AI asistent na vaši strani: cene, delovni čas, vprašanja", "Odgovarja v slovenščini in angleščini", "Prilagojen vašim storitvam in cenam"],
   },
   {
-    id: "premium", name: "Premium", price: 299, from: true,
+    id: "premium", name: "Premium", price: "299", note: "V pripravi", soon: true,
     desc: "AI se oglasi na telefon namesto vas.",
-    items: ["Vse iz paketa Pro", "AI telefonska recepcija v slovenščini", "Odgovori na vprašanja in sprejme rezervacijo", "Povzetek vsakega klica po SMS", "Na voljo po testiranju za vaše podjetje"],
+    items: ["Vse iz paketa Pro", "Telefonska recepcija v slovenščini", "Sprejme rezervacijo med klicem", "Povzetek vsakega klica"],
   },
 ];
 
 const faq = [
-  { q: "Ali moram zamenjati telefonsko številko?", a: "Ne. Obdržite svojo številko. Na telefonu samo vklopite preusmeritev neodgovorjenih klicev (to vam pokažemo, traja 2 minuti). Če se oglasite, vse deluje kot prej." },
-  { q: "Kaj dobi stranka, ki me ne dobi?", a: "V nekaj sekundah prejme SMS v vašem imenu s povezavo, kjer izbere storitev in termin. Vi dobite obvestilo in termin potrdite." },
-  { q: "Kaj, če me isti človek kliče večkrat?", a: "Isti klicatelj dobi največ en SMS v 6 urah, zato nikogar ne zasipamo s sporočili." },
-  { q: "Ali je to v skladu z zakonodajo (GDPR, AI Act)?", a: "Da. AI asistent se vedno predstavi kot umetna inteligenca, kot to od avgusta 2026 zahteva evropski AI Act. Aplikacija teče na strežnikih v EU (Frankfurt), SMS pošiljamo prek ponudnika Vonage, z vami pa podpišemo pogodbo o obdelavi osebnih podatkov." },
-  { q: "Kakšna je vezava?", a: "Brez vezave. Prvi mesec je brezplačen, nato plačujete mesečno in lahko kadarkoli prekinete." },
-  { q: "Za koga je to primerno?", a: "Za vse, ki delajo z rokami in ne morejo stalno dvigovati telefona: frizerski in kozmetični saloni, avtoservisi, vulkanizerji, fizioterapevti, zobne ambulante, obrtniki." },
+  { q: "Ali moram zamenjati telefonsko številko?", a: "Ne. Obdržite svojo številko. Na telefonu vklopite preusmeritev neodgovorjenih klicev, kar vam pokažemo v dveh minutah. Ko se oglasite, je vse kot prej." },
+  { q: "Kaj točno dobi stranka?", a: "SMS v imenu vašega podjetja s povezavo na vašo stran, kjer izbere storitev in prost termin. Vi dobite obvestilo in termin potrdite." },
+  { q: "Ali stranke ne bo motilo?", a: "Isti klicatelj dobi največ en SMS v šestih urah. SMS gre samo na mobilne številke in samo, ko se res ne oglasite." },
+  { q: "Kaj pa GDPR in umetna inteligenca?", a: "Aplikacija teče na strežnikih v EU (Frankfurt), z vami podpišemo pogodbo o obdelavi osebnih podatkov. AI asistent se vedno predstavi kot umetna inteligenca, kot zahteva evropski AI Act." },
+  { q: "Koliko stane in kakšna je vezava?", a: "Prvi mesec je brezplačen in brez plačila vnaprej. Nato plačujete mesečno po računu in lahko kadarkoli prekinete." },
+  { q: "Za koga je primerno?", a: "Za vse, ki delajo z rokami: frizerski in kozmetični saloni, avtoservisi, vulkanizerji, fizioterapevti, ambulante in obrtniki." },
 ];
+
+const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "UK";
 
 export default function Home() {
   return (
-    <>
-      <div className="wrap nav">
-        <Link href="/" className="logo">Ujemi<span>Klic</span></Link>
-        <div style={{ display: "flex", gap: 8 }}>
-          <Link href="/s/salon-demo" className="btn ghost small">Poglej demo</Link>
-          <a href="#kontakt" className="btn small">Brezplačen mesec</a>
-        </div>
-      </div>
+    <div className={`lp ${display.variable} ${body.variable}`}>
+      <Motion />
 
-      <header className="wrap hero">
-        <span className="pill">Za salone, servise in ambulante</span>
-        <h1>Vsak zgrešen klic je<br />stranka, ki gre h konkurenci.</h1>
-        <p className="lead">
-          Ko imate polne roke dela in se ne morete oglasiti, vaša stranka v nekaj sekundah dobi SMS s povezavo za rezervacijo
-          termina. Brez nove številke, brez aplikacije, brez vezave.
-        </p>
-        <div className="ctas">
-          <a href="#kontakt" className="btn">Preizkusi 1 mesec brezplačno</a>
-          <Link href="/s/salon-demo" className="btn ghost">Poglej, kaj vidi stranka →</Link>
+      <nav className="lp-nav" aria-label="Glavna navigacija">
+        <div className="lp-wrap">
+          <Link href="/" className="lp-logo" aria-label="UjemiKlic, domov"><Logo /> <span>Ujemi<b>Klic</b></span></Link>
+          <div className="lp-links">
+            <a href="#kako">Kako deluje</a>
+            <a href="#cene">Cene</a>
+            <a href="#vprasanja">Vprašanja</a>
+          </div>
+          <a href="#zacni" className="lp-btn sm">Brezplačen mesec</a>
+        </div>
+      </nav>
+
+      <header className="lp-hero">
+        <div className="lp-wrap">
+          <div className="lp-hero-copy">
+            <span className="lp-eyebrow">Za salone, servise in ambulante</span>
+            <h1>Ne morete se oglasiti? <em>Stranka vseeno rezervira.</em></h1>
+            <p className="lead">
+              Ko ne dvignete telefona, klicatelj v nekaj sekundah dobi SMS s povezavo za rezervacijo termina.
+              Vi delate naprej, termin samo potrdite.
+            </p>
+            <div className="lp-ctas">
+              <a href="#zacni" className="lp-btn brand">Preizkusite 1 mesec brezplačno <Arrow /></a>
+              <Link href="/s/salon-demo" className="lp-btn line">Poglejte primer strani</Link>
+            </div>
+            <ul className="lp-assure">
+              <li><Check /> Ista telefonska številka</li>
+              <li><Check /> Brez vezave</li>
+              <li><Check /> Nastavimo namesto vas</li>
+            </ul>
+          </div>
+          <PhoneDemo />
         </div>
       </header>
 
-      <section className="alt">
-        <div className="wrap">
-          <h2>Kako deluje</h2>
-          <div className="grid g3" style={{ marginTop: 20 }}>
-            <div className="card"><div className="step-n">1</div><h3>Stranka vas pokliče</h3><p className="muted">Vi ravno strižete, popravljate avto ali ste pri pacientu. Ne morete se oglasiti.</p></div>
-            <div className="card"><div className="step-n">2</div><h3>Takoj dobi SMS</h3><p className="muted">»Pozdravljeni, tukaj Salon X. Trenutno se ne moremo oglasiti. Termin rezervirajte tukaj: …«</p></div>
-            <div className="card"><div className="step-n">3</div><h3>Rezervira sama</h3><p className="muted">Izbere storitev in termin, vi dobite obvestilo. Namesto izgubljenega klica imate novo stranko.</p></div>
+      <section className="lp-strip" aria-label="Na kratko">
+        <div className="lp-wrap">
+          <div className="lp-fact" data-reveal><b>V nekaj sekundah</b><span>pride SMS po zgrešenem klicu</span></div>
+          <div className="lp-fact" data-reveal style={{ ["--d" as string]: ".08s" }}><b>15 minut</b><span>traja nastavitev, naredimo jo mi</span></div>
+          <div className="lp-fact" data-reveal style={{ ["--d" as string]: ".16s" }}><b>0 €</b><span>prvi mesec, brez plačila vnaprej</span></div>
+          <div className="lp-fact" data-reveal style={{ ["--d" as string]: ".24s" }}><b>EU</b><span>strežniki v Frankfurtu, skladno z GDPR</span></div>
+        </div>
+      </section>
+
+      <section id="kako" className="lp-sec">
+        <div className="lp-wrap">
+          <div className="lp-head" data-reveal>
+            <span className="lp-eyebrow">Kako deluje</span>
+            <h2>Trije koraki. <em>Vi ne naredite nič.</em></h2>
+          </div>
+          <div className="lp-steps">
+            <div className="lp-step" data-reveal><span className="n">01</span><h3>Stranka pokliče</h3><p>Vi ste ravno pri stranki, pod avtom ali pri pacientu in se ne morete oglasiti.</p></div>
+            <div className="lp-step" data-reveal style={{ ["--d" as string]: ".1s" }}><span className="n">02</span><h3>Takoj dobi SMS</h3><p>V imenu vašega podjetja, s povezavo na vašo stran za rezervacijo termina.</p></div>
+            <div className="lp-step" data-reveal style={{ ["--d" as string]: ".2s" }}><span className="n">03</span><h3>Rezervira sama</h3><p>Izbere storitev in prost termin. Vi dobite obvestilo in termin potrdite.</p></div>
+          </div>
+          <div className="lp-quote" data-reveal>
+            <span className="ic"><Msg /></span>
+            <div>
+              <small>Takšen SMS dobi vaša stranka</small>
+              <p>»Salon Ana: zdaj se ne moremo oglasiti. Termin rezervirajte tu: <u>povezava</u> Poklicemo vas nazaj.«</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section>
-        <div className="wrap">
-          <h2>Koliko vas stanejo zgrešeni klici?</h2>
-          <p className="muted">Večina ljudi, ki ne dobi odgovora, ne pusti sporočila. Pokliče naslednjega na seznamu.</p>
-          <RoiCalculator />
-        </div>
-      </section>
-
-      <section className="alt">
-        <div className="wrap">
-          <h2>Primerjava</h2>
-          <div className="card" style={{ overflowX: "auto" }}>
-            <table className="compare">
-              <thead><tr><th></th><th>Telefonski predal</th><th>Receptorka</th><th>UjemiKlic</th></tr></thead>
-              <tbody>
-                <tr><td>Cena na mesec</td><td>0 €</td><td>1.500 € +</td><td><b>od 59 €</b></td></tr>
-                <tr><td>Deluje 24/7</td><td>da</td><td>ne</td><td><b>da</b></td></tr>
-                <tr><td>Stranka rezervira sama</td><td>ne</td><td>da</td><td><b>da</b></td></tr>
-                <tr><td>Ujame tudi tiste, ki ne pustijo sporočila</td><td>ne</td><td>da</td><td><b>da</b></td></tr>
-                <tr><td>Poročilo o zgrešenih klicih</td><td>ne</td><td>ne</td><td><b>da</b></td></tr>
-              </tbody>
-            </table>
+      <section className="lp-sec" style={{ paddingTop: 0 }}>
+        <div className="lp-wrap lp-split">
+          <div className="lp-head" data-reveal>
+            <span className="lp-eyebrow">Za vas</span>
+            <h2>Pri vašem delu se <em>nič ne spremeni.</em></h2>
+            <p>Brez novih naprav, programov in učenja. Vse nastavimo mi, vi samo vklopite preusmeritev klicev.</p>
+          </div>
+          <div className="lp-list">
+            <div className="lp-item" data-reveal><span className="ic"><Sim /></span><div><h3>Obdržite svojo številko</h3><p>Stranke kličejo isto številko kot do zdaj. Nove številke ne rabite.</p></div></div>
+            <div className="lp-item" data-reveal><span className="ic"><Phone /></span><div><h3>Ko se oglasite, je vse kot prej</h3><p>SMS gre samo takrat, ko klica ne sprejmete.</p></div></div>
+            <div className="lp-item" data-reveal><span className="ic"><NoApp /></span><div><h3>Brez aplikacije</h3><p>Ne vi ne vaše stranke ne nameščate ničesar. Deluje na vsakem telefonu.</p></div></div>
+            <div className="lp-item" data-reveal><span className="ic"><Msg /></span><div><h3>Brez nadlegovanja</h3><p>Isti klicatelj dobi največ en SMS v šestih urah.</p></div></div>
           </div>
         </div>
       </section>
 
-      <section id="paketi">
-        <div className="wrap">
-          <h2>Paketi</h2>
-          <p className="muted">Prvi mesec brezplačno. Brez vezave. Cene na mesec.</p>
-          <div className="grid g3" style={{ marginTop: 20 }}>
-            {plans.map((p) => (
-              <div key={p.id} className={`card plan${p.featured ? " featured" : ""}`}>
-                {p.featured && <span className="badge">Najbolj priljubljen</span>}
-                <h3>{p.name}</h3>
-                <div className="price">{p.from ? <small>od </small> : null}{p.price} €<small> / mesec</small></div>
-                <p className="muted small">{p.desc}</p>
-                <ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
-                <a href="#kontakt" className={`btn${p.featured ? "" : " ghost"}`}>Izberi {p.name}</a>
+      <section className="lp-sec lp-alt">
+        <div className="lp-wrap">
+          <div className="lp-head" data-reveal>
+            <span className="lp-eyebrow">Izračun</span>
+            <h2>Koliko vas stanejo <em>neodgovorjeni klici?</em></h2>
+            <p>Kdor ne dobi odgovora, redko pusti sporočilo. Običajno pokliče naslednjega na seznamu.</p>
+          </div>
+          <div data-reveal><RoiCalculator /></div>
+        </div>
+      </section>
+
+      <section id="cene" className="lp-sec">
+        <div className="lp-wrap">
+          <div className="lp-head" data-reveal>
+            <span className="lp-eyebrow">Cene</span>
+            <h2>Preprosto. <em>Prvi mesec brezplačno.</em></h2>
+            <p>Cene so na mesec. Brez vezave, brez skritih stroškov.</p>
+          </div>
+          <div className="lp-plans">
+            {plans.map((p, i) => (
+              <div key={p.id} className={`lp-plan${p.hot ? " hot" : ""}${p.soon ? " soon" : ""}`} data-reveal style={{ ["--d" as string]: `${i * 0.08}s` }}>
+                <div className="lp-plan-top">
+                  <span className="lp-plan-name">{p.name}</span>
+                  {p.note && <span className={`lp-tag${p.soon ? " muted" : ""}`}>{p.note}</span>}
+                </div>
+                <div className="lp-price">{p.soon && <small style={{ marginLeft: 0, marginRight: 4 }}>od</small>}{p.price} €<small>/ mesec</small></div>
+                <p className="lp-plan-desc">{p.desc}</p>
+                <ul>{p.items.map((it) => <li key={it}><Check />{it}</li>)}</ul>
+                <a href="#zacni" className={`lp-btn${p.hot ? "" : " line"}`}>{p.soon ? "Na čakalno listo" : `Začnite s paketom ${p.name}`}</a>
               </div>
+            ))}
+          </div>
+          <p className="lp-plans-note">Plačilo po računu, enkrat na mesec. Kadarkoli lahko prekinete.</p>
+        </div>
+      </section>
+
+      <section className="lp-sec lp-alt">
+        <div className="lp-wrap">
+          <div className="lp-head" data-reveal>
+            <span className="lp-eyebrow">Zaupanje</span>
+            <h2>Kdo stoji <em>za UjemiKlic?</em></h2>
+          </div>
+          <div className="lp-trust">
+            <div className="lp-who" data-reveal>
+              <div className="lp-who-row">
+                <span className="lp-mono">{initials(site.operatorName)}</span>
+                <div><b>{site.operatorName || "UjemiKlic"}</b><p style={{ fontSize: ".95rem" }}>{site.operatorAddress || "Slovenija"}</p></div>
+              </div>
+              <p>UjemiKlic je slovenska storitev za mala podjetja. Vse nastavimo osebno in smo vam na voljo tudi po tem.</p>
+              <p>
+                Vprašanja? Pišite na {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : "nas"}
+                {site.phone ? <> ali pokličite <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></> : null}. Odgovorimo v enem delovnem dnevu.
+              </p>
+            </div>
+            <div className="lp-badges">
+              <div className="lp-badge" data-reveal><span className="ic"><Shield /></span><div><b>Podatki ostanejo v EU</b><span>Aplikacija teče na strežnikih v Frankfurtu.</span></div></div>
+              <div className="lp-badge" data-reveal style={{ ["--d" as string]: ".08s" }}><span className="ic"><Doc /></span><div><b>Pogodba o obdelavi podatkov</b><span>Z vsakim podjetjem jo podpišemo, kot zahteva GDPR.</span></div></div>
+              <div className="lp-badge" data-reveal style={{ ["--d" as string]: ".16s" }}><span className="ic"><Bot /></span><div><b>AI se predstavi kot AI</b><span>Skladno z evropsko uredbo o umetni inteligenci.</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vprasanja" className="lp-sec">
+        <div className="lp-wrap">
+          <div className="lp-head" data-reveal style={{ marginInline: "auto", textAlign: "center", justifyItems: "center" }}>
+            <span className="lp-eyebrow">Vprašanja</span>
+            <h2>Pogosta vprašanja</h2>
+          </div>
+          <div className="lp-faq" data-reveal>
+            {faq.map((f) => (
+              <details key={f.q}><summary>{f.q}<span className="pm" aria-hidden="true" /></summary><p>{f.a}</p></details>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="alt">
-        <div className="wrap" style={{ maxWidth: 780 }}>
-          <h2>Pogosta vprašanja</h2>
-          {faq.map((f) => (
-            <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
-          ))}
+      <section id="zacni" className="lp-sec lp-final">
+        <div className="lp-wrap">
+          <div className="lp-final-copy">
+            <span className="lp-eyebrow">Začnite</span>
+            <h2>Preizkusite <em>en mesec brezplačno.</em></h2>
+            <p>Pustite podatke in pokličemo vas. Po 30 dneh vam pokažemo, koliko klicev smo ujeli. Če niste zadovoljni, ne plačate nič.</p>
+            <ol>
+              <li>Pokličemo vas v enem delovnem dnevu.</li>
+              <li>V 15 minutah skupaj nastavimo vašo stran in SMS.</li>
+              <li>Vklopite preusmeritev klicev in to je to.</li>
+            </ol>
+            <p style={{ fontSize: ".98rem" }}>Najprej bi radi videli? <Link href="/s/salon-demo" style={{ color: "#fff" }}>Odprite primer strani salona</Link>.</p>
+          </div>
+          <div className="lp-form" data-reveal><LeadForm /></div>
         </div>
       </section>
 
-      <section id="kontakt">
-        <div className="wrap grid g2" style={{ alignItems: "start" }}>
-          <div>
-            <h2>Preizkusite brezplačno 1 mesec</h2>
-            <p className="muted">Pustite podatke, pokličemo vas in vse nastavimo namesto vas. Po 30 dneh vam pokažemo, koliko klicev smo ujeli. Če niste zadovoljni, ne plačate nič.</p>
-            <p className="muted">Želite najprej videti, kako izgleda? <Link href="/s/salon-demo">Odprite demo salona</Link> in preizkusite rezervacijo ter AI asistenta.</p>
-          </div>
-          <div className="card"><LeadForm /></div>
+      <footer className="lp-foot">
+        <div className="lp-wrap">
+          <span>© {new Date().getFullYear()} {site.brand}{site.operatorName ? ` · ${site.operatorName}` : ""}{site.operatorAddress ? `, ${site.operatorAddress}` : ""}</span>
+          <nav aria-label="Noga">
+            {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+            <Link href="/s/salon-demo">Primer strani</Link>
+            <Link href="/zasebnost">Zasebnost</Link>
+          </nav>
         </div>
-      </section>
-      <Footer />
-    </>
+      </footer>
+    </div>
   );
 }
