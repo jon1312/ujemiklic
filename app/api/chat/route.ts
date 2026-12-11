@@ -34,7 +34,7 @@ type Msg = { role: "user" | "assistant"; content: string };
 function systemPrompt(b: Business): string {
   return [
     `Si prijazen AI asistent podjetja "${b.name}" (${b.type}). Si umetna inteligenca, ne človek – če te kdo vpraša, to jasno povej.`,
-    `Odgovarjaj kratko (največ 3–4 stavke), vljudno, v jeziku zadnjega sporočila uporabnika (privzeto slovenščina) – nikoli ne mešaj dveh jezikov v istem odgovoru.`,
+    `Odgovarjaj kratko (največ 3–4 stavke), vljudno, v jeziku zadnjega sporočila uporabnika (privzeto slovenščina) – nikoli ne mešaj dveh jezikov v istem odgovoru. Piši navadno besedilo brez markdown oblikovanja (brez zvezdic, # in podčrtajev); za sezname uporabi "• ".`,
     `Uporabljaj IZKLJUČNO spodnje podatke. Če odgovora ni v podatkih, tega ne ugibaj: povej, da tega ne veš, in predlagaj klic na ${b.phone}.`,
     `Ne obljubljaj prostih terminov. Za rezervacijo uporabnika usmeri na obrazec "Rezerviraj termin" na tej strani; termin salon potrdi s SMS.`,
     `Ne zbiraj osebnih podatkov v klepetu (EMŠO, kartice, zdravstveni podatki). Ne odgovarjaj na vprašanja, ki niso povezana s podjetjem.`,
@@ -66,10 +66,22 @@ function detectLang(text: string): "sl" | "en" | null {
 
 function languageRule(lang: "sl" | "en" | null): string {
   if (lang === "en")
-    return "LANGUAGE: The customer writes in English. Reply ONLY in English. Translate service names, opening hours and FAQ answers from the data into English. Do not use any Slovenian words (except names and addresses).";
+    return "LANGUAGE: The customer writes in English. Reply ONLY in English. Translate service names, opening hours and FAQ answers from the data into English. Do not use any Slovenian words (except names and addresses). Plain text only, no markdown or asterisks.";
   if (lang === "sl")
     return "JEZIK: Uporabnik piše v slovenščini. Odgovori IZKLJUČNO v slovenščini, brez angleških besed.";
   return "JEZIK: Odgovori v celoti v istem jeziku, v katerem je napisano zadnje sporočilo uporabnika. Ne mešaj jezikov v istem odgovoru; podatke po potrebi prevedi.";
+}
+
+/** Klepet prikazuje navadno besedilo: odstrani markdown (zvezdice, naslove, podčrtaje). */
+function plainText(s: string): string {
+  return s
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/__(.+?)__/g, "$1")
+    .replace(/^\s*#{1,6}\s+/gm, "")
+    .replace(/^\s*[-*]\s+/gm, "• ")
+    .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s.,!?)]|$)/g, "$1$2")
+    .replace(/\*/g, "")
+    .trim();
 }
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -128,7 +140,7 @@ export async function POST(req: Request) {
       maxRetries: 1,
       timeout: 20_000,
     });
-    return Response.json({ reply: text.trim() || fallbackAnswer(b, last) });
+    return Response.json({ reply: plainText(text) || fallbackAnswer(b, last) });
   } catch (e) {
     console.error("[chat] AI napaka, uporabljam rezervni odgovor:", (e as Error)?.message);
     return Response.json({ reply: fallbackAnswer(b, last), fallback: true });
