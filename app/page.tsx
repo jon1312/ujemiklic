@@ -5,7 +5,7 @@ import LeadForm from "./components/LeadForm";
 import PhoneDemo from "./components/landing/PhoneDemo";
 import Motion from "./components/landing/Motion";
 import { Arrow, Bot, Check, Doc, Logo, Msg, NoApp, Phone, Shield, Sim } from "./components/landing/Icons";
-import { site } from "@/lib/site";
+import { site, telHref } from "@/lib/site";
 import "./landing.css";
 
 const display = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--f-display", axes: ["opsz"], display: "swap" });
@@ -177,7 +177,7 @@ export default function Home() {
               <p>UjemiKlic je slovenska storitev za mala podjetja. Vse nastavimo osebno in smo vam na voljo tudi po tem.</p>
               <p>
                 Vprašanja? Pišite na {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : "nas"}
-                {site.phone ? <> ali pokličite <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></> : null}. Odgovorimo v enem delovnem dnevu.
+                {site.phone ? <> ali pokličite <a href={telHref(site.phone)}>{site.phone}</a></> : null}. Odgovorimo v enem delovnem dnevu.
               </p>
             </div>
             <div className="lp-badges">
@@ -224,6 +224,7 @@ export default function Home() {
         <div className="lp-wrap">
           <span>© {new Date().getFullYear()} {site.brand}{site.operatorName ? ` · ${site.operatorName}` : ""}{site.operatorAddress ? `, ${site.operatorAddress}` : ""}</span>
           <nav aria-label="Noga">
+            {site.phone && <a href={telHref(site.phone)}>{site.phone}</a>}
             {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
             <Link href="/s/salon-demo">Primer strani</Link>
             <Link href="/zasebnost">Zasebnost</Link>

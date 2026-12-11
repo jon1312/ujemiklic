@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { site, telHref } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -12,7 +12,7 @@ export default function Footer() {
         </div>
         <div style={{ display: "flex", gap: 16 }}>
           {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
-          {site.phone && <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>}
+          {site.phone && <a href={telHref(site.phone)}>{site.phone}</a>}
           <Link href="/zasebnost">Zasebnost</Link>
         </div>
       </div>
