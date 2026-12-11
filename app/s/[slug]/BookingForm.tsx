@@ -67,7 +67,10 @@ function Form({ business: b, now }: Props & { now: Now }) {
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!activeTime) { setError("Izberite uro termina."); setState("err"); return; }
+    if (!activeTime) {
+      document.getElementById("sp-s2")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     const f = new FormData(e.currentTarget);
     setState("sending");
     setError("");
@@ -111,6 +114,13 @@ function Form({ business: b, now }: Props & { now: Now }) {
       </div>
     );
 
+  // na telefonu po izbiri samodejno pomakni na naslednji korak
+  const next = (id: string) => {
+    if (typeof window === "undefined" || window.innerWidth > 760) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }));
+  };
+
   const step2 = !!activeDate;
   const step3 = !!activeTime;
 
@@ -121,7 +131,8 @@ function Form({ business: b, now }: Props & { now: Now }) {
         <div className="sp-svcs" role="radiogroup" aria-label="Storitev">
           {b.services.map((s) => (
             <button type="button" role="radio" key={s.name} className="sp-svc" aria-checked={s.name === serviceName}
-              onClick={() => { setServiceName(s.name); setTime(""); }}>
+              onClick={() => { setServiceName(s.name); setTime(""); next("sp-s2"); }}>
+              <i className="sp-radio" aria-hidden="true" />
               <b>{s.name}</b>
               <small>{dur(s.durationMin)}</small>
               <span className="pr">{price(s.priceEur)}</span>
@@ -130,7 +141,7 @@ function Form({ business: b, now }: Props & { now: Now }) {
         </div>
       </div>
 
-      <div className="sp-step">
+      <div className="sp-step" id="sp-s2">
         <div className="sp-step-t"><span className={`sp-step-n${step3 ? " done" : ""}`}>2</span>Izberite termin</div>
         {days.length ? (
           <>
@@ -153,7 +164,7 @@ function Form({ business: b, now }: Props & { now: Now }) {
                   <small>{label as string}</small>
                   <div className="sp-slots" role="group" aria-label={`Ura, ${label}`}>
                     {(list as string[]).map((s) => (
-                      <button type="button" key={s} className="sp-slot" aria-pressed={activeTime === s} onClick={() => setTime(s)}>{s}</button>
+                      <button type="button" key={s} className="sp-slot" aria-pressed={activeTime === s} onClick={() => { setTime(s); next("sp-s3"); }}>{s}</button>
                     ))}
                   </div>
                 </div>
@@ -164,7 +175,7 @@ function Form({ business: b, now }: Props & { now: Now }) {
         )}
       </div>
 
-      <div className="sp-step">
+      <div className="sp-step" id="sp-s3">
         <div className="sp-step-t"><span className="sp-step-n">3</span>Vaši podatki</div>
         <div className="sp-fields">
           <div className="sp-field"><label htmlFor="b-name">Ime in priimek</label><input id="b-name" name="name" required autoComplete="name" /></div>
@@ -175,6 +186,7 @@ function Form({ business: b, now }: Props & { now: Now }) {
         <label className="sp-consent"><input type="checkbox" name="consent" required /><span>Strinjam se z obdelavo podatkov za namen rezervacije. <Link href="/zasebnost">Zasebnost</Link></span></label>
       </div>
 
+      <div className={`sp-bar${activeTime ? " ready" : ""}`}>
       {service && (
         <div className="sp-summary" aria-live="polite">
           <div>
@@ -184,9 +196,12 @@ function Form({ business: b, now }: Props & { now: Now }) {
           <span className="pr">{price(service.priceEur)}</span>
         </div>
       )}
-      <button className="sp-btn block sp-submit" disabled={state === "sending" || !days.length}>
+      <button className="sp-btn block sp-submit" disabled={state === "sending" || !days.length}
+        type={activeTime ? "submit" : "button"}
+        onClick={activeTime ? undefined : () => document.getElementById("sp-s2")?.scrollIntoView({ behavior: "smooth", block: "start" })}>
         {state === "sending" ? "Pošiljam …" : activeTime ? "Rezerviraj termin" : "Izberite uro zgoraj"}
       </button>
+      </div>
       <p className="sp-fine">Brez registracije. Termin vam potrdimo s SMS.</p>
       {state === "err" && <div className="sp-err" role="alert">{error}</div>}
     </form>

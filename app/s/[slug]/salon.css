@@ -297,3 +297,60 @@
 @media (prefers-reduced-motion: reduce) { .sp-loading::after { display: none; } }
 .sp-book-head span { white-space: nowrap; flex: none; }
 @media (max-width: 820px) { .sp-hero .sp-wrap { width: calc(100% - 44px); } }
+
+/* ===== storitve z radijskim krogcem ===== */
+.sp-svc { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
+.sp-svc .sp-radio { grid-row: 1 / span 2; grid-column: 1; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--line-2); background: #fff; transition: border-color .2s, box-shadow .3s var(--ease); }
+.sp-svc b { grid-column: 2; }
+.sp-svc small { grid-column: 2; }
+.sp-svc .pr { grid-column: 3; grid-row: 1 / span 2; }
+.sp-svc[aria-checked="true"] .sp-radio { border-color: var(--accent); box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 10px var(--accent); }
+
+/* vrstica s povzetkom in gumbom */
+.sp-bar .sp-summary { margin-top: 20px; }
+
+/* ===== telefon ===== */
+@media (max-width: 760px) {
+  .sp { font-size: 16px; }
+  .sp-main { gap: 16px; padding-bottom: 40px; }
+  .sp-book { padding: 20px 16px 16px; }
+  .sp-book-head { margin-bottom: 2px; }
+  .sp-step { padding: 18px 0; scroll-margin-top: 10px; }
+  .sp-step-t { margin-bottom: 12px; }
+  /* storitve: en seznam namesto šestih velikih kartic */
+  .sp-svcs { gap: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--sh-1); }
+  .sp-svc { border: 0; border-radius: 0; box-shadow: none; padding: 13px 14px; border-top: 1px solid var(--line); }
+  .sp-svc:first-child { border-top: 0; }
+  .sp-svc:hover { transform: none; box-shadow: none; }
+  .sp-svc[aria-checked="true"] { box-shadow: none; background: color-mix(in srgb, var(--accent) 7%, #fff); }
+  .sp-svc b { font-size: .98rem; }
+  /* dnevi: nakažemo, da se da drsati */
+  .sp-days { margin: 0 -16px; padding: 2px 16px 10px; scroll-padding-inline: 16px; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 36px), transparent); }
+  .sp-days::-webkit-scrollbar { display: none; }
+  .sp-day { width: 60px; }
+  .sp-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .sp-slot { padding: 11px 0; font-size: .95rem; }
+  /* povzetek + gumb sta vedno pri roki na dnu zaslona */
+  .sp-bar { position: sticky; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 6; margin: 14px -6px 0; padding: 8px; background: rgba(255, 255, 255, .96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 18px 40px -16px rgba(13, 12, 11, .35), 0 2px 6px rgba(13, 12, 11, .06); }
+  .sp-bar .sp-summary { margin: 0; padding: 6px 8px 10px; background: transparent; border: 0; font-size: .9rem; }
+  .sp-bar .sp-submit { margin-top: 0; height: 52px; }
+  .sp-bar.ready .sp-submit { animation: sp-nudge .6s var(--ease); }
+  @keyframes sp-nudge { 40% { transform: scale(1.03); } }
+  .sp-fine { margin-top: 12px; }
+  /* klepet: gumb nad vrstico za rezervacijo, okno čez cel zaslon */
+  .sp-fab { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); width: 52px; height: 52px; padding: 0; justify-content: center; transition: bottom .5s var(--ease), transform .4s var(--ease); }
+  .sp-fab.lift { bottom: 96px; }
+  .sp:has(.sp-bar.ready) .sp-fab.lift { bottom: 186px; }
+  .sp-bar:not(.ready) .sp-summary { display: none; }
+  .sp-fab .ic { width: 36px; height: 36px; }
+  .sp-fab[aria-expanded="true"] { display: none; }
+  .sp-chat { left: 8px; right: 8px; bottom: 8px; width: auto; height: min(640px, calc(100dvh - 16px)); border-radius: 24px; }
+  .sp-chat-form input { font-size: 16px; }
+  /* stranski stolpec bolj kompakten */
+  .sp-aside { gap: 12px; }
+  .sp-aside .sp-card { padding: 18px; border-radius: 20px; }
+  .sp-hours { font-size: .92rem; }
+  .sp-hours div { padding: 6px 8px; }
+}
+@media (max-width: 760px) { .sp-fab .lbl { display: none; } }

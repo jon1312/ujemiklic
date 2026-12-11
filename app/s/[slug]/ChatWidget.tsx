@@ -17,6 +17,15 @@ export default function ChatWidget({ slug, name }: { slug: string; name: string 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: "smooth" });
   }, [msgs, open, busy]);
+  // na telefonu dvigni gumb, ko je na zaslonu vrstica za rezervacijo
+  const [lift, setLift] = useState(false);
+  useEffect(() => {
+    const el = document.getElementById("rezervacija");
+    if (!el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([e]) => setLift(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   useEffect(() => {
     if (open) inputRef.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -75,7 +84,7 @@ export default function ChatWidget({ slug, name }: { slug: string; name: string 
           </form>
         </div>
       )}
-      <button className="sp-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Zapri klepet" : "Vprašajte AI asistenta"}>
+      <button className={`sp-fab${lift ? " lift" : ""}`} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? "Zapri klepet" : "Vprašajte AI asistenta"}>
         <span className="ic">
           {open
             ? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
