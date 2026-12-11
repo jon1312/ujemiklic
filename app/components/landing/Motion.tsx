@@ -42,6 +42,14 @@ export default function Motion() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
+    // gumb paketa izbere ta paket v obrazcu
+    const onPlan = (e: Event) => {
+      const a = (e.target as HTMLElement).closest<HTMLElement>("[data-plan]");
+      const sel = document.getElementById("l-plan") as HTMLSelectElement | null;
+      if (a && sel) sel.value = a.dataset.plan || "start";
+    };
+    root.addEventListener("click", onPlan);
+
     const stage = root.querySelector<HTMLElement>(".lp-stage");
     let raf = 0;
     const onMove = (e: PointerEvent) => {
@@ -60,6 +68,7 @@ export default function Motion() {
 
     return () => {
       io?.disconnect();
+      root.removeEventListener("click", onPlan);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(raf);

@@ -33,7 +33,7 @@ export default function LeadForm() {
   if (state === "ok")
     return (
       <div role="status" style={{ display: "grid", gap: 12, justifyItems: "start", padding: "10px 0" }}>
-        <span style={{ width: 48, height: 48, borderRadius: "50%", background: "#e5f2ea", color: "#2f7a4f", display: "grid", placeItems: "center" }}><Check size={22} /></span>
+        <span style={{ width: 48, height: 48, borderRadius: "50%", background: "#e3f4ea", color: "#17924a", display: "grid", placeItems: "center" }}><Check size={22} /></span>
         <h3 style={{ fontSize: "1.6rem" }}>Hvala, prejeli smo.</h3>
         <p style={{ color: "var(--soft)" }}>Pokličemo vas v enem delovnem dnevu in skupaj nastavimo brezplačen mesec.</p>
       </div>

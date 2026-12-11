@@ -423,3 +423,14 @@
 @media (max-width: 980px) { .lp-hero .lp-wrap { grid-template-columns: minmax(0, 1fr); } }
 .lp-nav { background: rgba(255, 255, 255, .92); }
 .lp-nav.scrolled { background: rgba(255, 255, 255, .94); }
+
+/* vrstni red: cene (siva) → izračun (bela) */
+.lp-alt .lp-plan.soon { background: rgba(255, 255, 255, .55); border-style: dashed; }
+.lp-free { display: inline-flex; align-items: center; gap: 6px; width: fit-content; margin-top: -6px; font-size: .82rem; font-weight: 600; color: var(--ok); background: #e3f4ea; padding: 4px 10px; border-radius: 999px; }
+.lp-plan.hot .lp-free { color: #7ee0a5; background: rgba(126, 224, 165, .12); }
+.lp-free svg { flex: none; }
+.lp-calc-cta { margin-top: 18px; width: 100%; white-space: normal; text-align: center; height: auto; min-height: 52px; padding-block: 12px; }
+.lp-skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; transition: top .2s; }
+.lp-skip:focus { top: 12px; }
+.lp [id] { scroll-margin-top: 84px; }
+.lp-final-copy { scroll-margin-top: 84px; }

@@ -45,6 +45,7 @@ export default function Home() {
   return (
     <div className={`lp ${body.variable}`}>
       <Motion />
+      <a href="#kako" className="lp-skip">Preskoči na vsebino</a>
 
       <nav className="lp-nav" aria-label="Glavna navigacija">
         <div className="lp-wrap">
@@ -52,6 +53,7 @@ export default function Home() {
           <div className="lp-links">
             <a href="#kako">Kako deluje</a>
             <a href="#cene">Cene</a>
+            <Link href="/s/salon-demo">Primer strani</Link>
             <a href="#vprasanja">Vprašanja</a>
           </div>
           <a href="#zacni" className="lp-btn sm">Brezplačen mesec</a>
@@ -141,18 +143,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="lp-sec lp-alt">
-        <div className="lp-wrap">
-          <div className="lp-head" data-reveal>
-            <span className="lp-eyebrow">Izračun</span>
-            <h2>Koliko vas stanejo <em>neodgovorjeni klici?</em></h2>
-            <p>Kdor ne dobi odgovora, redko pusti sporočilo. Običajno pokliče naslednjega na seznamu.</p>
-          </div>
-          <div data-reveal><RoiCalculator /></div>
-        </div>
-      </section>
-
-      <section id="cene" className="lp-sec">
+      <section id="cene" className="lp-sec lp-alt">
         <div className="lp-wrap">
           <div className="lp-head" data-reveal>
             <span className="lp-eyebrow">Cene</span>
@@ -167,13 +158,25 @@ export default function Home() {
                   {p.note && <span className={`lp-tag${p.soon ? " muted" : ""}`}>{p.note}</span>}
                 </div>
                 <div className="lp-price">{p.soon && <small style={{ marginLeft: 0, marginRight: 4 }}>od</small>}{p.price} €<small>/ mesec</small></div>
+                {!p.soon && <span className="lp-free"><Check size={14} /> Prvi mesec 0 €</span>}
                 <p className="lp-plan-desc">{p.desc}</p>
                 <ul>{p.items.map((it) => <li key={it}><Check />{it}</li>)}</ul>
-                <a href="#zacni" className={`lp-btn${p.hot ? "" : " line"}`}>{p.soon ? "Na čakalno listo" : `Začnite s paketom ${p.name}`}</a>
+                <a href="#zacni" data-plan={p.id} className={`lp-btn${p.hot ? "" : " line"}`}>{p.soon ? "Na čakalno listo" : `Začnite s paketom ${p.name}`}</a>
               </div>
             ))}
           </div>
           <p className="lp-plans-note">Plačilo po računu, enkrat na mesec. Kadarkoli lahko prekinete.</p>
+        </div>
+      </section>
+
+      <section id="izracun" className="lp-sec">
+        <div className="lp-wrap">
+          <div className="lp-head" data-reveal>
+            <span className="lp-eyebrow">Izračun</span>
+            <h2>Koliko vas stanejo <em>neodgovorjeni klici?</em></h2>
+            <p>Kdor ne dobi odgovora, redko pusti sporočilo. Običajno pokliče naslednjega na seznamu.</p>
+          </div>
+          <div data-reveal><RoiCalculator /></div>
         </div>
       </section>
 

@@ -24,6 +24,7 @@ export default function PhoneDemo() {
               <b>Žensko striženje</b>
               <span>Petek, 10:30 · 45 min</span>
             </div>
+            <div className="lp-bubble lp-s5">Salon Ana: termin potrjen. Petek ob 10:30. Se vidimo!</div>
           </div>
           <div className="lp-compose"><span>Besedilno sporočilo</span><i /></div>
         </div>
