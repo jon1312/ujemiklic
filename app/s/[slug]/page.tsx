@@ -1,9 +1,16 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { businesses, getBusiness, DAY_NAMES, priceText } from "@/lib/businesses";
+import { Fraunces, Geist } from "next/font/google";
+import { businesses, getBusiness } from "@/lib/businesses";
+import { telHref } from "@/lib/site";
 import BookingForm from "./BookingForm";
 import ChatWidget from "./ChatWidget";
+import { HoursList, OpenStatus } from "./OpenStatus";
+import "./salon.css";
+
+const display = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--f-display", axes: ["opsz"], display: "swap" });
+const body = Geist({ subsets: ["latin", "latin-ext"], variable: "--f-body", display: "swap" });
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,59 +21,88 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const b = getBusiness((await params).slug);
   if (!b) return {};
-  return { title: `${b.name} – rezervacija termina`, description: `Rezervirajte termin pri ${b.name}. ${b.address}` };
+  const title = `${b.name} – rezervacija termina`;
+  const description = `Rezervirajte termin pri ${b.name} v eni minuti. ${b.address}`;
+  return { title, description, openGraph: { title, description } };
 }
+
+const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
 export default async function BusinessPage({ params }: Props) {
   const b = getBusiness((await params).slug);
   if (!b) notFound();
-  const accent = b.accent || "#e2572c";
+  const accent = b.accent || "#b4527a";
+  const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.address)}`;
 
   return (
-    <div style={{ ["--accent" as string]: accent, ["--brand" as string]: accent }}>
+    <div className={`sp ${display.variable} ${body.variable}`} style={{ ["--accent" as string]: accent }}>
       {b.demo && (
-        <div className="demo-bar">
-          To je predstavitvena stran. Tako jo vidi stranka, ki dobi SMS. <Link href="/">Nazaj na UjemiKlic</Link>
+        <div className="sp-demo">
+          <div className="sp-wrap">
+            <span><b>Predstavitvena stran.</b> Tako jo vidi stranka, ki dobi SMS.</span>
+            <Link href="/">← Nazaj na UjemiKlic</Link>
+          </div>
         </div>
       )}
-      <header className="wrap hero" style={{ paddingBottom: 24 }}>
-        <span className="pill" style={{ background: "#f6e9ef", color: accent }}>{b.type}</span>
-        <h1>{b.name}</h1>
-        <p className="lead">{b.address} · <a href={`tel:${b.phone.replace(/\s/g, "")}`}>{b.phone}</a></p>
+
+      <header className="sp-hero">
+        <div className="sp-wrap">
+          <div className="sp-mono sp-rise" aria-hidden="true">{initials(b.name)}</div>
+          <div className="sp-rise d1">
+            <span className="sp-type">{b.type}</span>
+            <h1>{b.name}</h1>
+            <div className="sp-meta">
+              <OpenStatus hours={b.hours} />
+              <a href={maps} target="_blank" rel="noopener noreferrer">{b.address}</a>
+              <a href={telHref(b.phone)}>{b.phone}</a>
+            </div>
+          </div>
+          <div className="sp-hero-cta sp-rise d2">
+            <a href="#rezervacija" className="sp-btn">Rezerviraj termin</a>
+            <a href={telHref(b.phone)} className="sp-btn line">Pokliči</a>
+          </div>
+        </div>
       </header>
 
-      <main className="wrap grid g2" style={{ alignItems: "start", paddingBottom: 64 }}>
-        <div className="card" id="rezervacija">
-          <h2 style={{ fontSize: "1.5rem" }}>Rezerviraj termin</h2>
-          <BookingForm business={{ slug: b.slug, name: b.name, hours: b.hours, services: b.services, demo: !!b.demo }} />
-        </div>
-        <div className="grid" style={{ gap: 18 }}>
-          <div className="card">
-            <h3>Storitve in cene</h3>
-            {b.services.map((s) => (
-              <div className="svc" key={s.name}>
-                <span>{s.name} <span className="muted small">· {s.durationMin} min</span></span>
-                <b>{priceText(s)}</b>
-              </div>
-            ))}
-            {b.extraInfo && <p className="small muted" style={{ marginTop: 10 }}>{b.extraInfo}</p>}
+      <main className="sp-wrap sp-main">
+        <section className="sp-card sp-book sp-rise d1" id="rezervacija" aria-labelledby="rez-h" style={{ scrollMarginTop: 16 }}>
+          <div className="sp-book-head">
+            <h2 id="rez-h">Rezervacija termina</h2>
+            <span>Traja 1 minuto</span>
           </div>
-          <div className="card">
+          <BookingForm business={{ slug: b.slug, name: b.name, hours: b.hours, services: b.services, address: b.address, demo: !!b.demo }} />
+        </section>
+
+        <aside className="sp-aside sp-rise d2">
+          <div className="sp-card">
             <h3>Delovni čas</h3>
-            {[1, 2, 3, 4, 5, 6, 0].map((d) => {
-              const h = b.hours[d as 0];
-              return (
-                <div className="svc" key={d}>
-                  <span style={{ textTransform: "capitalize" }}>{DAY_NAMES[d]}</span>
-                  <span>{h ? `${h.open} – ${h.close}` : "zaprto"}</span>
-                </div>
-              );
-            })}
+            <HoursList hours={b.hours} />
           </div>
-        </div>
+          <div className="sp-card sp-place">
+            <h3>Kje smo</h3>
+            <p>{b.address}</p>
+            <a className="sp-btn line" href={maps} target="_blank" rel="noopener noreferrer">Odpri v Zemljevidih</a>
+          </div>
+          {b.faq.length > 0 && (
+            <div className="sp-card sp-faq">
+              <h3>Pogosta vprašanja</h3>
+              {b.faq.map((f) => (
+                <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
+              ))}
+              {b.extraInfo && <p className="sp-extra" style={{ marginTop: 10 }}>{b.extraInfo}</p>}
+            </div>
+          )}
+        </aside>
       </main>
+
       {b.plan !== "start" && <ChatWidget slug={b.slug} name={b.name} />}
-      <footer><div className="wrap small">Rezervacije omogoča <Link href="/">UjemiKlic</Link> · <Link href="/zasebnost">Zasebnost</Link></div></footer>
+
+      <footer className="sp-foot">
+        <div className="sp-wrap">
+          <span>© {new Date().getFullYear()} {b.name}</span>
+          <span>Rezervacije omogoča <Link href="/">UjemiKlic</Link> · <Link href="/zasebnost" style={{ fontWeight: 400, color: "inherit" }}>Zasebnost</Link></span>
+        </div>
+      </footer>
     </div>
   );
 }

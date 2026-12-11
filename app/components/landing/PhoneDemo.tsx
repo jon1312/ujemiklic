@@ -1,9 +1,10 @@
-import { Calendar, PhoneMissed } from "./Icons";
+import { Calendar, Check, PhoneMissed } from "./Icons";
 
 /** Animiran prikaz: zgrešen klic → SMS → rezervacija → obvestilo lastniku. Čisti CSS, brez JS. */
 export default function PhoneDemo() {
   return (
     <div className="lp-stage" role="img" aria-label="Primer: stranka pokliče salon, ki se ne oglasi. V nekaj sekundah dobi SMS s povezavo, rezervira termin, salon pa dobi obvestilo o novi rezervaciji.">
+      <div className="lp-tilt">
       <div className="lp-phone" aria-hidden="true">
         <div className="lp-screen">
           <div className="lp-island" />
@@ -31,6 +32,8 @@ export default function PhoneDemo() {
         <span className="lp-toast-tag">Vaš telefon</span>
         <div className="lp-toast-ic" style={{ color: "#fff" }}><Calendar /></div>
         <div><b>Nova rezervacija</b><span>Maja K. · Žensko striženje · pet 10:30</span></div>
+      </div>
+      <div className="lp-chip lp-s3" aria-hidden="true"><Check size={13} /> SMS poslan v 4 s</div>
       </div>
     </div>
   );

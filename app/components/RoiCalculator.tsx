@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const fmt = (n: number) => new Intl.NumberFormat("sl-SI").format(n);
 const pct = (v: number, min: number, max: number) => `${((v - min) / (max - min)) * 100}%`;
@@ -16,6 +16,29 @@ function Range(props: { id: string; label: string; shown: string; value: number;
   );
 }
 
+/** Številka se gladko prešteje do nove vrednosti. */
+function useTween(target: number, ms = 450) {
+  const [v, setV] = useState(target);
+  const from = useRef(target);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setV(target); from.current = target; return; }
+    const start = performance.now();
+    const a = from.current;
+    let raf = 0;
+    const step = (t: number) => {
+      const k = Math.min(1, (t - start) / ms);
+      const e = 1 - Math.pow(1 - k, 3);
+      const cur = Math.round(a + (target - a) * e);
+      setV(cur);
+      from.current = cur;
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [target, ms]);
+  return v;
+}
+
 export default function RoiCalculator() {
   const [missed, setMissed] = useState(4); // zgrešeni klici na dan
   const [value, setValue] = useState(35); // povprečna vrednost obiska
@@ -23,6 +46,7 @@ export default function RoiCalculator() {
   const days = 22;
   const recovered = Math.round(missed * days * (rate / 100));
   const money = recovered * value;
+  const shownMoney = useTween(money);
 
   return (
     <div className="lp-calc">
@@ -32,12 +56,13 @@ export default function RoiCalculator() {
         <Range id="r3" label="Koliko jih SMS pripelje nazaj" shown={`${rate} %`} value={rate} min={5} max={60} step={5} onChange={setRate} />
         <p className="lp-note">Ocena za 22 delovnih dni. Vnesite svoje številke.</p>
       </div>
-      <div className="lp-calc-out" aria-live="polite">
+      <div className="lp-calc-out">
+        <span className="sr" aria-live="polite">Dodaten prihodek na mesec približno {fmt(money)} €</span>
         <span className="muted">Dodaten prihodek na mesec</span>
-        <span className="big">{fmt(money)} €</span>
+        <span className="big" aria-hidden="true">{fmt(shownMoney)} €</span>
         <span className="muted">{fmt(recovered)} strank, ki bi sicer poklicale drugam</span>
         <hr />
-        <span className="muted">Paket Start stane 59 € na mesec.</span>
+        <span className="muted">Paket Start stane 59 € na mesec.{money > 59 ? ` Dodaten prihodek je ${fmt(Math.floor(money / 59))}-krat večji od cene.` : ""}</span>
       </div>
     </div>
   );
