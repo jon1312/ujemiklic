@@ -33,7 +33,7 @@ export default function Privacy() {
         <p>Podatke o rezervacijah in zgrešenih klicih hranimo največ 12 mesecev, povpraševanja pa največ 24 mesecev, razen če zakon zahteva drugače.</p>
 
         <h3>5. Obdelovalci</h3>
-        <p>Uporabljamo: Vercel Inc. (gostovanje in shramba), Twilio Inc. (pošiljanje SMS) in ponudnika jezikovnega modela prek Vercel AI Gateway (AI asistent). Kjer se podatki prenašajo izven EU, se prenos izvaja na podlagi standardnih pogodbenih klavzul.</p>
+        <p>Uporabljamo: Vercel Inc. (gostovanje in shramba), Vonage oz. Twilio (klici in pošiljanje SMS) in ponudnika jezikovnega modela prek Vercel AI Gateway (AI asistent). Kjer se podatki prenašajo izven EU, se prenos izvaja na podlagi standardnih pogodbenih klavzul.</p>
 
         <h3>6. Umetna inteligenca</h3>
         <p>AI asistent je umetna inteligenca in se tako tudi predstavi (Uredba EU o umetni inteligenci, člen 50). Ne sprejema odločitev, ki bi imele pravne učinke za vas. Termine potrdi podjetje.</p>

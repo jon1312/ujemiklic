@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { ADMIN_COOKIE, adminToken, safeEqual } from "@/lib/adminAuth";
 import { listRecords, storeConfigured } from "@/lib/store";
-import { smsConfigured } from "@/lib/sms";
+import { smsConfigured, smsProvider } from "@/lib/sms";
 import { businesses } from "@/lib/businesses";
 
 export const metadata: Metadata = { title: "Admin – UjemiKlic", robots: { index: false, follow: false } };
@@ -43,7 +43,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
     <main className="wrap" style={{ padding: "32px 20px 80px" }}>
       <h1 style={{ fontSize: "1.8rem" }}>UjemiKlic – pregled</h1>
       <p className="small muted">
-        Shramba: {storeConfigured() ? "✅" : "❌ ni nastavljena"} · SMS (Twilio): {smsConfigured() ? "✅" : "❌ ni nastavljen"} · AI: prek Vercel AI Gateway
+        Shramba: {storeConfigured() ? "✅" : "❌ ni nastavljena"} · SMS ({smsProvider() || "ni ponudnika"}): {smsConfigured() ? "✅" : "❌ ni nastavljen"} · AI: prek Vercel AI Gateway
       </p>
 
       <h2 style={{ fontSize: "1.3rem", marginTop: 28 }}>Poročilo za stranke (zadnjih 30 dni)</h2>

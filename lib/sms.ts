@@ -1,8 +1,19 @@
-// Pošiljanje SMS prek Twilio REST API (brez dodatnih knjižnic) in preverjanje podpisa Twilio.
+// Pošiljanje SMS prek Vonage ali Twilio REST API (brez dodatnih knjižnic) in preverjanje podpisa Twilio.
+// Če je nastavljen VONAGE_API_KEY, se uporabi Vonage, sicer Twilio.
 import crypto from "node:crypto";
 
-export function smsConfigured(): boolean {
+function vonageConfigured(): boolean {
+  return Boolean(process.env.VONAGE_API_KEY && process.env.VONAGE_API_SECRET && process.env.SMS_FROM);
+}
+function twilioConfigured(): boolean {
   return Boolean(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && process.env.TWILIO_SMS_FROM);
+}
+export function smsProvider(): "vonage" | "twilio" | null {
+  if (process.env.VONAGE_API_KEY) return vonageConfigured() ? "vonage" : null;
+  return twilioConfigured() ? "twilio" : null;
+}
+export function smsConfigured(): boolean {
+  return smsProvider() !== null;
 }
 
 // Slovenske mobilne številke (+386 30, 31, 40, 41, 49, 51, 64, 65, 68, 69, 70, 71).
@@ -12,10 +23,12 @@ export function isSlovenianMobile(e164: string): boolean {
 }
 
 export async function sendSms(to: string, body: string): Promise<{ ok: boolean; error?: string }> {
-  if (!smsConfigured()) {
-    console.log("[sms] Twilio ni nastavljen, SMS ni poslan:", { to: maskPhone(to), body });
+  const provider = smsProvider();
+  if (!provider) {
+    console.log("[sms] ponudnik SMS ni nastavljen, SMS ni poslan:", { to: maskPhone(to), body });
     return { ok: false, error: "not_configured" };
   }
+  if (provider === "vonage") return sendVonage(to, body);
   const sid = process.env.TWILIO_ACCOUNT_SID!;
   const token = process.env.TWILIO_AUTH_TOKEN!;
   try {
@@ -36,6 +49,38 @@ export async function sendSms(to: string, body: string): Promise<{ ok: boolean; 
     return { ok: true };
   } catch (e) {
     console.error("[sms] izjema", e);
+    return { ok: false, error: "exception" };
+  }
+}
+
+/** Vonage SMS API (https://rest.nexmo.com/sms/json). Številka brez "+", type=unicode zaradi č/š/ž. */
+async function sendVonage(to: string, body: string): Promise<{ ok: boolean; error?: string }> {
+  const key = process.env.VONAGE_API_KEY!;
+  const secret = process.env.VONAGE_API_SECRET!;
+  try {
+    const res = await fetch("https://rest.nexmo.com/sms/json", {
+      method: "POST",
+      headers: {
+        Authorization: "Basic " + Buffer.from(`${key}:${secret}`).toString("base64"),
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({
+        from: process.env.SMS_FROM!.replace(/^\+/, ""),
+        to: to.replace(/^\+/, ""),
+        text: body,
+        type: /[^\x00-\x7F]/.test(body) ? "unicode" : "text",
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const data = (await res.json().catch(() => ({}))) as { messages?: { status?: string; "error-text"?: string }[] };
+    const failed = (data.messages || []).find((m) => m.status !== "0");
+    if (!res.ok || !data.messages?.length || failed) {
+      console.error("[sms] napaka Vonage", res.status, failed?.status, failed?.["error-text"]);
+      return { ok: false, error: `vonage_${failed?.status || res.status}` };
+    }
+    return { ok: true };
+  } catch (e) {
+    console.error("[sms] izjema Vonage", e);
     return { ok: false, error: "exception" };
   }
 }

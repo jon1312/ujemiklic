@@ -12,7 +12,7 @@ export type Business = {
   address: string;
   phone: string; // javna številka podjetja (prikazana strankam)
   notifyPhone?: string; // mobilna številka lastnika za SMS obvestila o rezervacijah (+386...)
-  twilioNumbers?: string[]; // Twilio številke, na katere je preusmerjen neodgovorjen klic (E.164)
+  twilioNumbers?: string[]; // številke (Vonage ali Twilio), na katere je preusmerjen neodgovorjen klic (E.164)
   greetingAudioUrl?: string; // neobvezen posnetek (mp3), ki se predvaja klicatelju
   notifyOwnerOnMissedCall?: boolean;
   plan: "start" | "pro" | "premium";
