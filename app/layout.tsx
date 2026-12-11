@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { Geist } from "next/font/google";
 import "./globals.css";
+
+const geist = Geist({ subsets: ["latin", "latin-ext"], variable: "--f-body", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.PUBLIC_BASE_URL || "https://ujemiklic.vercel.app"),
@@ -13,7 +16,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="sl">
-      <body>{children}</body>
+      <body className={geist.variable}>{children}</body>
     </html>
   );
 }

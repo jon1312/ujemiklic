@@ -1,11 +1,11 @@
 :root {
-  --bg: #fbfaf7; --ink: #1d1b18; --muted: #6b665e; --line: #e7e2d9; --card: #ffffff;
-  --brand: #e2572c; --brand-ink: #ffffff; --brand-soft: #fdeee8; --ok: #1f7a4d; --err: #b42318;
+  --bg: #ffffff; --ink: #0d0c0b; --muted: #5d5a55; --line: #e9e7e3; --card: #ffffff;
+  --brand: #f04e1f; --brand-ink: #ffffff; --brand-soft: #fff0ea; --ok: #17924a; --err: #b42318;
   --radius: 14px; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--f-body, system-ui), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 .5em; }
 h1 { font-size: clamp(2rem, 5vw, 3.3rem); }
@@ -33,7 +33,7 @@ section { padding: 64px 0; }
 .g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
 .step-n { width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; margin-bottom: 12px; }
-.alt { background: #f3efe7; }
+.alt { background: #f6f5f3; }
 .price { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; }
 .price small { font-size: 1rem; font-weight: 500; color: var(--muted); }
 .plan { display: flex; flex-direction: column; }
@@ -82,3 +82,13 @@ table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .compare td:first-child { font-weight: 600; }
 .sr { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* stran z besedilom (zasebnost) */
+.doc-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+.doc-nav .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -0.025em; }
+.doc-nav a.back { font-size: .92rem; color: var(--muted); text-decoration: none; }
+.doc-nav a.back:hover { color: var(--ink); }
+.doc h1 { letter-spacing: -0.035em; font-weight: 600; }
+.doc h3 { margin-top: 2em; font-weight: 600; letter-spacing: -0.015em; }
+.doc p, .doc li { color: #3a3834; }
+.doc li { margin-bottom: .4em; }

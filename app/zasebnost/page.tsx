@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "../components/Footer";
 import { site } from "@/lib/site";
+import { Logo } from "../components/landing/Icons";
 
 export const metadata: Metadata = { title: "Politika zasebnosti – UjemiKlic" };
 
@@ -9,9 +10,12 @@ export default function Privacy() {
   const operator = site.operatorName ? `${site.operatorName}${site.operatorAddress ? `, ${site.operatorAddress}` : ""}` : "[ime in naslov ponudnika storitve]";
   return (
     <>
-      <div className="wrap nav"><Link href="/" className="logo">Ujemi<span>Klic</span></Link></div>
-      <main className="wrap" style={{ maxWidth: 760, paddingBottom: 60 }}>
-        <h1 style={{ fontSize: "2rem" }}>Politika zasebnosti</h1>
+      <div className="wrap doc-nav" style={{ maxWidth: 760 }}>
+        <Link href="/" className="logo"><Logo /> <span>Ujemi<b style={{ color: "var(--brand)" }}>Klic</b></span></Link>
+        <Link href="/" className="back">← Nazaj na prvo stran</Link>
+      </div>
+      <main className="wrap doc" style={{ maxWidth: 760, paddingBottom: 60 }}>
+        <h1 style={{ fontSize: "2.2rem" }}>Politika zasebnosti</h1>
         <p className="muted small">Zadnja posodobitev: december 2026</p>
 
         <h3>1. Kdo obdeluje podatke</h3>
