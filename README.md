@@ -34,3 +34,6 @@ Manjkajo: `MISTRAL_API_KEY`, `TWILIO_*`, `OWNER_PHONE`, `NEXT_PUBLIC_OPERATOR_*`
 npm install
 npm run dev
 ```
+
+## Objava
+Vsak push na `main` samodejno objavi produkcijo na Vercelu (projekt ujemiklic).
