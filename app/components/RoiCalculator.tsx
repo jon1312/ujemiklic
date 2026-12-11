@@ -63,7 +63,7 @@ export default function RoiCalculator() {
         <span className="muted">{fmt(recovered)} strank, ki bi sicer poklicale drugam</span>
         <hr />
         <span className="muted">Paket Pro stane 149 € na mesec.{money > 149 ? ` Dodaten prihodek je ${fmt(Math.floor(money / 149))}-krat večji od cene.` : ""}</span>
-        <a href="#zacni" className="lp-btn brand lp-calc-cta">Ujemite te stranke, prvi mesec brezplačno</a>
+        <a href="#zacni" className="lp-btn brand lp-calc-cta">Ujemite te stranke, prvi mesec 19 €</a>
       </div>
     </div>
   );

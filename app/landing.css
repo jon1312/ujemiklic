@@ -443,3 +443,5 @@
 .lp-plan.hot .lp-setup { color: #bdb8b1; }
 .lp-plan.hot .lp-setup s { color: #8f8a83; }
 .lp-plan.hot .lp-setup b { color: #fff; }
+.lp-payback { flex-basis: 100%; font-size: .84rem; color: var(--soft); }
+.lp-plan.hot .lp-payback { color: #bdb8b1; }

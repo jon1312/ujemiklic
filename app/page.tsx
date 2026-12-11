@@ -35,7 +35,7 @@ const faq = [
   { q: "Kaj točno dobi stranka?", a: "SMS v imenu vašega podjetja s povezavo na vašo stran, kjer izbere storitev in prost termin. Vi dobite obvestilo in termin potrdite." },
   { q: "Ali stranke ne bo motilo?", a: "Isti klicatelj dobi največ en SMS v šestih urah. SMS gre samo na mobilne številke in samo, ko se res ne oglasite." },
   { q: "Kaj pa GDPR in umetna inteligenca?", a: "Aplikacija teče na strežnikih v EU (Frankfurt), z vami podpišemo pogodbo o obdelavi osebnih podatkov. AI asistent se vedno predstavi kot umetna inteligenca, kot zahteva evropski AI Act." },
-  { q: "Koliko stane in kakšna je vezava?", a: "Prvi mesec je brezplačen in brez plačila vnaprej. Nato plačujete mesečno po računu in lahko kadarkoli prekinete." },
+  { q: "Koliko stane in kakšna je vezava?", a: "Prvi mesec stane samo 19 €, izdelava strani in nastavitev sta vključeni. To povrne že ena ujeta stranka. Nato plačujete mesečno po računu in lahko kadarkoli prekinete." },
   { q: "Za koga je primerno?", a: "Za vse, ki delajo z rokami: frizerski in kozmetični saloni, avtoservisi, vulkanizerji, fizioterapevti, ambulante in obrtniki." },
 ];
 
@@ -56,7 +56,7 @@ export default function Home() {
             <Link href="/s/salon-demo">Primer strani</Link>
             <a href="#vprasanja">Vprašanja</a>
           </div>
-          <a href="#zacni" className="lp-btn sm">Brezplačen mesec</a>
+          <a href="#zacni" className="lp-btn sm">Začnite za 19 €</a>
         </div>
       </nav>
 
@@ -70,7 +70,7 @@ export default function Home() {
               Vi delate naprej, termin samo potrdite.
             </p>
             <div className="lp-ctas">
-              <a href="#zacni" className="lp-btn brand">Preizkusite 1 mesec brezplačno <Arrow /></a>
+              <a href="#zacni" className="lp-btn brand">Prvi mesec za 19 € <Arrow /></a>
               <Link href="/s/salon-demo" className="lp-btn line">Poglejte primer strani</Link>
             </div>
             <ul className="lp-assure">
@@ -97,7 +97,7 @@ export default function Home() {
         <div className="lp-wrap">
           <div className="lp-fact" data-reveal><b>V nekaj sekundah</b><span>pride SMS po zgrešenem klicu</span></div>
           <div className="lp-fact" data-reveal style={{ ["--d" as string]: ".08s" }}><b>15 minut</b><span>traja nastavitev, naredimo jo mi</span></div>
-          <div className="lp-fact" data-reveal style={{ ["--d" as string]: ".16s" }}><b>0 €</b><span>prvi mesec, brez plačila vnaprej</span></div>
+          <div className="lp-fact" data-reveal style={{ ["--d" as string]: ".16s" }}><b>19 €</b><span>prvi mesec, izdelava strani vključena</span></div>
           <div className="lp-fact" data-reveal style={{ ["--d" as string]: ".24s" }}><b>EU</b><span>strežniki v Frankfurtu, skladno z GDPR</span></div>
         </div>
       </section>
@@ -147,7 +147,7 @@ export default function Home() {
         <div className="lp-wrap">
           <div className="lp-head" data-reveal>
             <span className="lp-eyebrow">Cene</span>
-            <h2>Preprosto. <em>Prvi mesec brezplačno.</em></h2>
+            <h2>Preprosto. <em>Prvi mesec samo 19 €.</em></h2>
             <p>Cene so na mesec. Brez vezave, brez skritih stroškov.</p>
           </div>
           <div className="lp-plans">
@@ -159,7 +159,7 @@ export default function Home() {
                 </div>
                 <div className="lp-price">{p.soon && <small style={{ marginLeft: 0, marginRight: 4 }}>od</small>}{p.price} €<small>/ mesec</small></div>
                 {p.perDay && <span className="lp-perday">{p.perDay}</span>}
-                {!p.soon && <div className="lp-offer"><span className="lp-free"><Check size={14} /> Prvi mesec 0 €</span><span className="lp-setup">Izdelava strani in nastavitev <s>299 €</s> <b>0 €</b></span></div>}
+                {!p.soon && <div className="lp-offer"><span className="lp-free"><Check size={14} /> Prvi mesec 19 €</span><span className="lp-setup">Izdelava strani in nastavitev <s>299 €</s> <b>0 €</b></span><span className="lp-payback">Prvi mesec povrne že ena ujeta stranka.</span></div>}
                 <p className="lp-plan-desc">{p.desc}</p>
                 <ul>{p.items.map((it) => <li key={it}><Check />{it}</li>)}</ul>
                 <a href="#zacni" data-plan={p.id} className={`lp-btn${p.hot ? "" : " line"}`}>{p.soon ? "Na čakalno listo" : `Začnite s paketom ${p.name}`}</a>
@@ -226,8 +226,8 @@ export default function Home() {
         <div className="lp-wrap">
           <div className="lp-final-copy">
             <span className="lp-eyebrow">Začnite</span>
-            <h2>Preizkusite <em>en mesec brezplačno.</em></h2>
-            <p>Pustite podatke in pokličemo vas. Po 30 dneh vam pokažemo, koliko klicev smo ujeli. Če niste zadovoljni, ne plačate nič.</p>
+            <h2>Prvi mesec <em>za samo 19 €.</em></h2>
+            <p>Pustite podatke in pokličemo vas. Po 30 dneh vam pokažemo, koliko klicev smo ujeli, vi pa se odločite, ali nadaljujete. Brez vezave.</p>
             <ol>
               <li>Pokličemo vas v enem delovnem dnevu.</li>
               <li>V 15 minutah skupaj nastavimo vašo stran in SMS.</li>
@@ -240,7 +240,7 @@ export default function Home() {
       </section>
 
       <div className="lp-mcta">
-        <a href="#zacni" className="lp-btn brand">Brezplačen mesec <Arrow /></a>
+        <a href="#zacni" className="lp-btn brand">Prvi mesec za 19 € <Arrow /></a>
         {site.phone && <a href={telHref(site.phone)} className="lp-btn ghost" aria-label={`Pokličite ${site.phone}`}><Phone size={20} /></a>}
       </div>
 

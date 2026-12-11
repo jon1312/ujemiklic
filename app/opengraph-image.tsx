@@ -21,7 +21,7 @@ export default function OgImage() {
             <div style={{ fontSize: 76, lineHeight: 1.05, color: "#8d8983", fontWeight: 700, letterSpacing: -2, maxWidth: 760 }}>Stranka vseeno rezervira.</div>
           </div>
           <div style={{ display: "flex", gap: 28, fontSize: 26, color: "#5d5a55" }}>
-            <span>SMS ob zgrešenem klicu</span><span>·</span><span>1 mesec brezplačno</span><span>·</span><span>Brez vezave</span>
+            <span>SMS ob zgrešenem klicu</span><span>·</span><span>Prvi mesec 19 €</span><span>·</span><span>Brez vezave</span>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", width: 300 }}>

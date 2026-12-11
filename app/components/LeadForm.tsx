@@ -35,7 +35,7 @@ export default function LeadForm() {
       <div role="status" style={{ display: "grid", gap: 12, justifyItems: "start", padding: "10px 0" }}>
         <span style={{ width: 48, height: 48, borderRadius: "50%", background: "#e3f4ea", color: "#17924a", display: "grid", placeItems: "center" }}><Check size={22} /></span>
         <h3 style={{ fontSize: "1.6rem" }}>Hvala, prejeli smo.</h3>
-        <p style={{ color: "var(--soft)" }}>Pokličemo vas v enem delovnem dnevu in skupaj nastavimo brezplačen mesec.</p>
+        <p style={{ color: "var(--soft)" }}>Pokličemo vas v enem delovnem dnevu in skupaj nastavimo vaš prvi mesec.</p>
       </div>
     );
 
@@ -61,9 +61,9 @@ export default function LeadForm() {
       <input className="sr" tabIndex={-1} name="website" autoComplete="off" aria-hidden="true" />
       <label className="check"><input type="checkbox" name="consent" required /><span>Strinjam se, da me kontaktirate glede ponudbe. <Link href="/zasebnost">Zasebnost</Link></span></label>
       <button className="lp-btn brand" disabled={state === "sending"}>
-        {state === "sending" ? "Pošiljam …" : <>Želim brezplačen mesec <Arrow /></>}
+        {state === "sending" ? "Pošiljam …" : <>Začnem za 19 € <Arrow /></>}
       </button>
-      <p className="form-foot">Brez plačila vnaprej. Brez vezave.</p>
+      <p className="form-foot">Plačilo po računu. Brez vezave.</p>
       {state === "err" && <div className="notice err" role="alert">{error}</div>}
     </form>
   );
